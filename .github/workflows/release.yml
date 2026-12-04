@@ -70,7 +70,7 @@ jobs:
       # https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers/
       - run: bundle install --jobs 4
       # Runs `bundle exec rake release` internally
-      - uses: rubygems/release-gem@v1.4.1
+      - uses: rubygems/release-gem@v1.5.0
 
   pushover:
     name: pushover if failure
