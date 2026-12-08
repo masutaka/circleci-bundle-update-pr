@@ -4,13 +4,11 @@
 [![CI](https://github.com/masutaka/circleci-bundle-update-pr/actions/workflows/ci.yml/badge.svg?branch=main)][ci]
 [![Schedule](https://github.com/masutaka/circleci-bundle-update-pr/actions/workflows/schedule.yml/badge.svg?branch=main)][schedule]
 [![Gem Version](https://img.shields.io/gem/v/circleci-bundle-update-pr?style=flat-square&logo=rubygems&label=Gem)][gem]
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)][deepwiki]
 
 [circleci]: https://app.circleci.com/pipelines/github/masutaka/circleci-bundle-update-pr?branch=main
 [ci]: https://github.com/masutaka/circleci-bundle-update-pr/actions/workflows/ci.yml?query=branch%3Amain
 [schedule]: https://github.com/masutaka/circleci-bundle-update-pr/actions/workflows/schedule.yml?query=branch%3Amain
 [gem]: https://rubygems.org/gems/circleci-bundle-update-pr
-[deepwiki]: https://deepwiki.com/masutaka/circleci-bundle-update-pr
 
 <p>
   <a href="./README.md"><img alt="README in English" src="https://img.shields.io/badge/English-d9d9d9"></a>
