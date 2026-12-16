@@ -6,7 +6,7 @@ updates:
     open-pull-requests-limit: 99
     schedule:
       interval: "cron"
-      cronjob: "0 19 1,16 * *"
+      cronjob: "0 19 16 * *"
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
