@@ -2,7 +2,7 @@ name: Review deps PR
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, edited]
   workflow_dispatch:
     inputs:
       pr-number:
@@ -12,7 +12,12 @@ on:
 
 jobs:
   review_deps_pr:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]'
+    # Bots rewrite the PR title when the version changes
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.user.login == 'dependabot[bot]' &&
+       (github.event.action == 'opened' ||
+        (github.event.changes.title && github.event.pull_request.state == 'open')))
     uses: masutaka/actions/.github/workflows/review_deps_pr.yml@main
     permissions:
       contents: read
