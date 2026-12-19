@@ -1,5 +1,15 @@
 # Changelog
 
+## [v5.2.11](https://github.com/masutaka/circleci-bundle-update-pr/compare/v5.2.10...v5.2.11) - 2026-12-19
+
+### Maintenance :technologist:
+- bundle update at 2026-12-01 19:11:26 JST by @masutaka in https://github.com/masutaka/circleci-bundle-update-pr/pull/299
+- chore: Run dependency updates only on the 16th to reduce PR handling and review costs by @masutaka in https://github.com/masutaka/circleci-bundle-update-pr/pull/307
+- chore(deps): Bump ruby/setup-ruby from 1.345.0 to 1.349.0 by @dependabot[bot] in https://github.com/masutaka/circleci-bundle-update-pr/pull/306
+- chore: Re-review dependency PRs automatically when their version changes by @masutaka in https://github.com/masutaka/circleci-bundle-update-pr/pull/308
+### Documentation :memo:
+- docs: Remove DeepWiki badge that neither renders nor auto-refreshes the wiki by @masutaka in https://github.com/masutaka/circleci-bundle-update-pr/pull/305
+
 ## [v5.2.10](https://github.com/masutaka/circleci-bundle-update-pr/compare/v5.2.9...v5.2.10) - 2026-12-04
 
 ### Maintenance :technologist:
