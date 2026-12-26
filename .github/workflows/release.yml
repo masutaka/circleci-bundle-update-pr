@@ -18,7 +18,7 @@ jobs:
     # (3) If the pull request has been merged, create a new git tag.
     if: >-
       github.event.state == 'success' &&
-      github.event.context == 'ci/circleci: ruby-4.0' &&
+      github.event.context == 'ci/circleci: ruby-4.1' &&
       contains(github.event.branches.*.name, 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
