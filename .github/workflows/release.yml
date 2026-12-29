@@ -44,10 +44,13 @@ jobs:
           sha256: 76af7c63ab8c198f9a3e071839b6b3d1b68697d39e99b9af7d3b3c103abefc1d
           install_args: ruby
           cache: false
-      # Unlike `bundle install`, `bundle lock` does not switch to the locked version
-      # and would rewrite BUNDLED WITH to the version shipped with Ruby.
+      # `bundle lock` does not switch to the locked Bundler version and would rewrite
+      # BUNDLED WITH to the version shipped with Ruby. `bundle install` does switch,
+      # so run it without any gems.
       - name: Install the Bundler version locked in Gemfile.lock
-        run: gem install --no-document bundler -v "$(sed -n '/^BUNDLED WITH$/{n;s/ //g;p;}' Gemfile.lock)"
+        run: bundle install
+        env:
+          BUNDLE_WITHOUT: default:development
       - id: run-tagpr
         uses: Songmu/tagpr@v1.22.0
         env:
