@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       pr-number:
-        description: Number of the Dependabot PR to review
+        description: Number of the Renovate PR to review
         required: true
         type: number
 
@@ -15,7 +15,7 @@ jobs:
     # Bots rewrite the PR title when the version changes
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.user.login == 'dependabot[bot]' &&
+      (github.event.pull_request.user.login == 'renovate[bot]' &&
        (github.event.action == 'opened' ||
         (github.event.changes.title && github.event.pull_request.state == 'open')))
     uses: masutaka/actions/.github/workflows/review_deps_pr.yml@main
