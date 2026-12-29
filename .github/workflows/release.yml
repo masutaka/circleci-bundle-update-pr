@@ -37,9 +37,20 @@ jobs:
           persist-credentials: false
           token: ${{ steps.app-token.outputs.token }}
       # Required to run `bundle lock` via postVersionCommand in .tagpr
-      - uses: ruby/setup-ruby@v1.349.0
+      - name: Setup Ruby
+        uses: jdx/mise-action@v5.6.0
         with:
-          ruby-version: ruby
+          version: v2026.12.7
+          sha256: 76af7c63ab8c198f9a3e071839b6b3d1b68697d39e99b9af7d3b3c103abefc1d
+          install_args: ruby
+          cache: false
+      # `bundle lock` does not switch to the locked Bundler version and would rewrite
+      # BUNDLED WITH to the version shipped with Ruby. `bundle install` does switch,
+      # so run it without any gems.
+      - name: Install the Bundler version locked in Gemfile.lock
+        run: bundle install
+        env:
+          BUNDLE_WITHOUT: default:development
       - id: run-tagpr
         uses: Songmu/tagpr@v1.22.0
         env:
@@ -61,9 +72,13 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.tagpr.outputs.tagpr-tag }}
-      - uses: ruby/setup-ruby@v1.349.0
+      - name: Setup Ruby
+        uses: jdx/mise-action@v5.6.0
         with:
-          ruby-version: ruby
+          version: v2026.12.7
+          sha256: 76af7c63ab8c198f9a3e071839b6b3d1b68697d39e99b9af7d3b3c103abefc1d
+          install_args: ruby
+          cache: false
       # `status` is not a trusted trigger, so this run only gets a read-only cache
       # token and `bundler-cache: true` fails to save. Nothing writes a bundler
       # cache here anyway -- the test matrix lives on CircleCI -- so just install.
