@@ -57,7 +57,7 @@ jobs:
     # snip
   continuous_bundle_update:
     docker:
-      - image: cimg/ruby:4.0
+      - image: cimg/ruby:4.1
     working_directory: ~/repo
     steps:
       - run:
@@ -185,7 +185,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
 
       - name: Install dependencies
         run: |
